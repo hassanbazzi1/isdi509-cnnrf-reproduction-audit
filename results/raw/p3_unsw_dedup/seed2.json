@@ -1,0 +1,200 @@
+{
+ "config": {
+  "tag": "p3_unsw_dedup",
+  "dataset": "unsw",
+  "task": "binary",
+  "split": "random",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "models": [
+   "CNN-RF",
+   "RF-paper-all"
+  ],
+  "drop": null,
+  "only": null,
+  "with_ids": false,
+  "resample": false,
+  "leak": false,
+  "no_dedup": false,
+  "dedup": true,
+  "evasion": false,
+  "batch_size": 1024,
+  "max_epochs": 30,
+  "reducer_max_train": 200000,
+  "force": false
+ },
+ "seed": 2,
+ "info": {
+  "cat_cols": [
+   "proto",
+   "service",
+   "state"
+  ],
+  "num_cols": [
+   "dur",
+   "spkts",
+   "dpkts",
+   "sbytes",
+   "dbytes",
+   "rate",
+   "sttl",
+   "dttl",
+   "sload",
+   "dload",
+   "sloss",
+   "dloss",
+   "sinpkt",
+   "dinpkt",
+   "sjit",
+   "djit",
+   "swin",
+   "stcpb",
+   "dtcpb",
+   "dwin",
+   "tcprtt",
+   "synack",
+   "ackdat",
+   "smean",
+   "dmean",
+   "trans_depth",
+   "response_body_len",
+   "ct_srv_src",
+   "ct_state_ttl",
+   "ct_dst_ltm",
+   "ct_src_dport_ltm",
+   "ct_dst_sport_ltm",
+   "ct_dst_src_ltm",
+   "is_ftp_login",
+   "ct_ftp_cmd",
+   "ct_flw_http_mthd",
+   "ct_src_ltm",
+   "ct_srv_dst",
+   "is_sm_ips_ports"
+  ],
+  "classes": [
+   "normal",
+   "attack"
+  ],
+  "dedup_removed": 94928,
+  "test_rows_with_copy_in_train": 0.07059907834101382,
+  "n_train": 130196,
+  "n_val": 16274,
+  "n_test": 16275,
+  "d_in": 195,
+  "train_class_counts": [
+   68578,
+   61618
+  ],
+  "test_class_counts": [
+   8572,
+   7703
+  ]
+ },
+ "models": {
+  "CNN-RF": {
+   "accuracy": 0.8738556067588326,
+   "precision": 0.8557038529337698,
+   "recall": 0.8822536674023108,
+   "f1": 0.868775966762544,
+   "mcc": 0.7477105547563736,
+   "fpr": 0.13369108726084927,
+   "tn": 7426,
+   "fp": 1146,
+   "fn": 907,
+   "tp": 6796,
+   "n_test": 16275,
+   "attack_share": 0.4733026113671275,
+   "precision_at_pi_0.1": 0.42304718203866387,
+   "precision_at_pi_0.01": 0.0624928607746524,
+   "precision_at_pi_0.001": 0.006562451393214736,
+   "roc_auc": 0.95944249893488,
+   "pr_auc": 0.9551372048474553,
+   "tpr_at_fpr_0.01": 0.6015837985200572,
+   "tpr_at_fpr_0.001": 0.4268466831104764,
+   "fit_time_s": 94.77923029999874,
+   "predict_time_s": 0.24910929999987275,
+   "flows_per_s": 65332.76758438289,
+   "reducer_epochs": 30,
+   "reducer_train_time_s": 91.74182310000015,
+   "reducer_batch": 1024,
+   "reducer_train_rows": 130196,
+   "rf_fit_time_s": 1.889716299999236,
+   "embed_test_time_s": 0.1996737999998004,
+   "rf_predict_time_s": 0.04943550000007235,
+   "predict_time_cpu_s": 0.17722020000019256,
+   "model_bytes": 12070331,
+   "n_reduced": 22
+  },
+  "RF-paper-all": {
+   "accuracy": 0.9141013824884793,
+   "precision": 0.9042184895499423,
+   "recall": 0.9154874724133455,
+   "f1": 0.9098180879886466,
+   "mcc": 0.8278782068573753,
+   "fpr": 0.08714419038730752,
+   "tn": 7825,
+   "fp": 747,
+   "fn": 651,
+   "tp": 7052,
+   "n_test": 16275,
+   "attack_share": 0.4733026113671275,
+   "precision_at_pi_0.1": 0.5385900995066574,
+   "precision_at_pi_0.01": 0.09593526922723804,
+   "precision_at_pi_0.001": 0.010406514786244884,
+   "roc_auc": 0.9796388666044445,
+   "pr_auc": 0.9779716272824986,
+   "tpr_at_fpr_0.01": 0.7491886278073477,
+   "tpr_at_fpr_0.001": 0.5501752563936129,
+   "fit_time_s": 1.5933617999999115,
+   "predict_time_s": 0.04883810000046651,
+   "flows_per_s": 333243.922262425,
+   "model_bytes": 12013291,
+   "top_features": [
+    [
+     "sttl",
+     0.10643690444656478
+    ],
+    [
+     "ct_state_ttl",
+     0.07223341004056653
+    ],
+    [
+     "state",
+     0.05992594182318424
+    ],
+    [
+     "dttl",
+     0.047706095846574974
+    ],
+    [
+     "dload",
+     0.04591336383466082
+    ],
+    [
+     "ct_srv_dst",
+     0.0445091205804137
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.043804831040079845
+    ],
+    [
+     "ackdat",
+     0.04259478416108615
+    ],
+    [
+     "synack",
+     0.04213915365233841
+    ],
+    [
+     "rate",
+     0.039761375255101844
+    ]
+   ]
+  }
+ },
+ "wall_time_s": 98.90352349999921
+}

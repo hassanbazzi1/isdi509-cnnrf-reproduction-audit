@@ -1,0 +1,198 @@
+{
+ "config": {
+  "tag": "p3_leak_kdd_binary",
+  "dataset": "kdd",
+  "task": "binary",
+  "split": "random",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "models": [
+   "CNN-RF",
+   "RF-paper-all"
+  ],
+  "drop": null,
+  "only": null,
+  "with_ids": false,
+  "resample": true,
+  "leak": true,
+  "no_dedup": false,
+  "dedup": false,
+  "evasion": false,
+  "batch_size": 1024,
+  "max_epochs": 30,
+  "reducer_max_train": 200000,
+  "force": false
+ },
+ "seed": 2,
+ "info": {
+  "cat_cols": [
+   "protocol_type",
+   "service",
+   "flag"
+  ],
+  "num_cols": [
+   "duration",
+   "src_bytes",
+   "dst_bytes",
+   "land",
+   "wrong_fragment",
+   "urgent",
+   "hot",
+   "num_failed_logins",
+   "logged_in",
+   "num_compromised",
+   "root_shell",
+   "su_attempted",
+   "num_root",
+   "num_file_creations",
+   "num_shells",
+   "num_access_files",
+   "num_outbound_cmds",
+   "is_host_login",
+   "is_guest_login",
+   "count",
+   "srv_count",
+   "serror_rate",
+   "srv_serror_rate",
+   "rerror_rate",
+   "srv_rerror_rate",
+   "same_srv_rate",
+   "diff_srv_rate",
+   "srv_diff_host_rate",
+   "dst_host_count",
+   "dst_host_srv_count",
+   "dst_host_same_srv_rate",
+   "dst_host_diff_srv_rate",
+   "dst_host_same_src_port_rate",
+   "dst_host_srv_diff_host_rate",
+   "dst_host_serror_rate",
+   "dst_host_srv_serror_rate",
+   "dst_host_rerror_rate",
+   "dst_host_srv_rerror_rate"
+  ],
+  "classes": [
+   "normal",
+   "attack"
+  ],
+  "test_rows_with_copy_in_train": 0.0,
+  "n_train": 160000,
+  "n_val": 20000,
+  "n_test": 20000,
+  "d_in": 122,
+  "train_class_counts": [
+   80000,
+   80000
+  ],
+  "test_class_counts": [
+   10000,
+   10000
+  ]
+ },
+ "models": {
+  "CNN-RF": {
+   "accuracy": 0.997,
+   "precision": 0.9985955056179775,
+   "recall": 0.9954,
+   "f1": 0.9969951923076923,
+   "mcc": 0.9940050893190859,
+   "fpr": 0.0014,
+   "tn": 9986,
+   "fp": 14,
+   "fn": 46,
+   "tp": 9954,
+   "n_test": 20000,
+   "attack_share": 0.5,
+   "precision_at_pi_0.1": 0.9875,
+   "precision_at_pi_0.01": 0.8777777777777778,
+   "precision_at_pi_0.001": 0.4157894736842105,
+   "roc_auc": 0.9996893099999999,
+   "pr_auc": 0.9996039476260296,
+   "tpr_at_fpr_0.01": 0.9974,
+   "tpr_at_fpr_0.001": 0.9948,
+   "fit_time_s": 153.7349138999998,
+   "predict_time_s": 0.16629250000005413,
+   "flows_per_s": 120270.00616379867,
+   "reducer_epochs": 30,
+   "reducer_train_time_s": 150.47874489999958,
+   "reducer_batch": 1024,
+   "reducer_train_rows": 160000,
+   "rf_fit_time_s": 2.3346497000002273,
+   "embed_test_time_s": 0.08525860000008834,
+   "rf_predict_time_s": 0.0810338999999658,
+   "predict_time_cpu_s": 0.18988989999888872,
+   "model_bytes": 3372725,
+   "n_reduced": 18
+  },
+  "RF-paper-all": {
+   "accuracy": 0.9996,
+   "precision": 0.999500099980004,
+   "recall": 0.9997,
+   "f1": 0.9996000399960004,
+   "mcc": 0.9992000199840005,
+   "fpr": 0.0005,
+   "tn": 9995,
+   "fp": 5,
+   "fn": 3,
+   "tp": 9997,
+   "n_test": 20000,
+   "attack_share": 0.5,
+   "precision_at_pi_0.1": 0.9955188209520015,
+   "precision_at_pi_0.01": 0.9528211971025543,
+   "precision_at_pi_0.001": 0.6668223052294557,
+   "roc_auc": 0.99999925,
+   "pr_auc": 0.9999992499201086,
+   "tpr_at_fpr_0.01": 1.0,
+   "tpr_at_fpr_0.001": 0.9999,
+   "fit_time_s": 1.763812000001053,
+   "predict_time_s": 0.08059880000109843,
+   "flows_per_s": 248142.65224454252,
+   "model_bytes": 2382995,
+   "top_features": [
+    [
+     "same_srv_rate",
+     0.16012654681998437
+    ],
+    [
+     "flag",
+     0.13105293945102775
+    ],
+    [
+     "dst_host_diff_srv_rate",
+     0.08381201298042182
+    ],
+    [
+     "diff_srv_rate",
+     0.08015837026790763
+    ],
+    [
+     "dst_host_srv_count",
+     0.07363610111426439
+    ],
+    [
+     "dst_host_same_srv_rate",
+     0.0710847303914148
+    ],
+    [
+     "count",
+     0.06584289805653197
+    ],
+    [
+     "service",
+     0.05918611128810802
+    ],
+    [
+     "dst_host_serror_rate",
+     0.046254449079272175
+    ],
+    [
+     "logged_in",
+     0.04450184337308315
+    ]
+   ]
+  }
+ },
+ "wall_time_s": 162.6046019000005
+}

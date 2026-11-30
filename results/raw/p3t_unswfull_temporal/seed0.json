@@ -1,0 +1,198 @@
+{
+ "config": {
+  "tag": "p3t_unswfull_temporal",
+  "dataset": "unsw_full",
+  "task": "binary",
+  "split": "temporal",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "models": [
+   "CNN-RF",
+   "RF-paper-all"
+  ],
+  "drop": null,
+  "only": null,
+  "with_ids": false,
+  "resample": false,
+  "leak": false,
+  "no_dedup": false,
+  "dedup": false,
+  "evasion": false,
+  "batch_size": 1024,
+  "max_epochs": 30,
+  "reducer_max_train": 200000,
+  "force": false
+ },
+ "seed": 0,
+ "info": {
+  "cat_cols": [
+   "proto",
+   "service",
+   "state"
+  ],
+  "num_cols": [
+   "dur",
+   "sbytes",
+   "dbytes",
+   "sttl",
+   "dttl",
+   "sloss",
+   "dloss",
+   "sload",
+   "dload",
+   "spkts",
+   "dpkts",
+   "swin",
+   "dwin",
+   "stcpb",
+   "dtcpb",
+   "smeansz",
+   "dmeansz",
+   "trans_depth",
+   "res_bdy_len",
+   "sjit",
+   "djit",
+   "sintpkt",
+   "dintpkt",
+   "tcprtt",
+   "synack",
+   "ackdat",
+   "is_sm_ips_ports",
+   "ct_state_ttl",
+   "ct_flw_http_mthd",
+   "is_ftp_login",
+   "ct_ftp_cmd",
+   "ct_srv_src",
+   "ct_srv_dst",
+   "ct_dst_ltm",
+   "ct_src_ltm",
+   "ct_src_dport_ltm",
+   "ct_dst_sport_ltm",
+   "ct_dst_src_ltm"
+  ],
+  "classes": [
+   "normal",
+   "attack"
+  ],
+  "test_rows_with_copy_in_train": 0.00270855495952257,
+  "n_train": 978482,
+  "n_val": 108721,
+  "n_test": 1192887,
+  "d_in": 202,
+  "train_class_counts": [
+   958488,
+   19994
+  ],
+  "test_class_counts": [
+   962350,
+   230537
+  ]
+ },
+ "models": {
+  "CNN-RF": {
+   "accuracy": 0.981511241215639,
+   "precision": 0.9266960842904977,
+   "recall": 0.9820115643042114,
+   "f1": 0.9535522865837607,
+   "mcc": 0.9426398985590193,
+   "fpr": 0.018608614329505897,
+   "tn": 944442,
+   "fp": 17908,
+   "fn": 4147,
+   "tp": 226390,
+   "n_test": 1192887,
+   "attack_share": 0.19325971361914415,
+   "precision_at_pi_0.1": 0.8543026376273332,
+   "precision_at_pi_0.01": 0.34770525388528634,
+   "precision_at_pi_0.001": 0.050174264118076226,
+   "roc_auc": 0.9955905496659763,
+   "pr_auc": 0.9781528670363236,
+   "tpr_at_fpr_0.01": 0.9415972273431162,
+   "tpr_at_fpr_0.001": 0.10322421129796952,
+   "fit_time_s": 121.55661510000027,
+   "predict_time_s": 8.38393460000043,
+   "flows_per_s": 142282.47915959873,
+   "reducer_epochs": 30,
+   "reducer_train_time_s": 103.40790160000142,
+   "reducer_batch": 1024,
+   "reducer_train_rows": 200000,
+   "rf_fit_time_s": 11.626081099999283,
+   "embed_test_time_s": 7.976380100000824,
+   "rf_predict_time_s": 0.40755449999960547,
+   "predict_time_cpu_s": 8.088842099999965,
+   "model_bytes": 10508251,
+   "n_reduced": 22
+  },
+  "RF-paper-all": {
+   "accuracy": 0.9840596804223702,
+   "precision": 0.9343117849487094,
+   "recall": 0.986904488216642,
+   "f1": 0.9598882820624786,
+   "mcc": 0.9505056797508364,
+   "fpr": 0.0166218111913545,
+   "tn": 946354,
+   "fp": 15996,
+   "fn": 3019,
+   "tp": 227518,
+   "n_test": 1192887,
+   "attack_share": 0.19325971361914415,
+   "precision_at_pi_0.1": 0.8683711422128702,
+   "precision_at_pi_0.01": 0.37489764898418454,
+   "precision_at_pi_0.001": 0.0560993191373606,
+   "roc_auc": 0.9974704507755285,
+   "pr_auc": 0.9856220980647732,
+   "tpr_at_fpr_0.01": 0.9673154417729042,
+   "tpr_at_fpr_0.001": 0.45344565080659505,
+   "fit_time_s": 11.151968099999067,
+   "predict_time_s": 0.7224138999990828,
+   "flows_per_s": 1651251.450174913,
+   "model_bytes": 7897291,
+   "top_features": [
+    [
+     "sttl",
+     0.19139591932832045
+    ],
+    [
+     "ct_state_ttl",
+     0.17669527924598322
+    ],
+    [
+     "dmeansz",
+     0.06623085900512678
+    ],
+    [
+     "sload",
+     0.06038302632126817
+    ],
+    [
+     "ackdat",
+     0.05067028150418416
+    ],
+    [
+     "dttl",
+     0.048537699785294215
+    ],
+    [
+     "state",
+     0.04575460583968169
+    ],
+    [
+     "tcprtt",
+     0.03656527980018157
+    ],
+    [
+     "synack",
+     0.035224877514071454
+    ],
+    [
+     "sbytes",
+     0.029122880837053732
+    ]
+   ]
+  }
+ },
+ "wall_time_s": 162.41677829999935
+}

@@ -1,0 +1,11 @@
+<section id="undefined">
+<p class="eyebrow">Reading the paper</p>
+<h2>The method is under-specified, and its numbers disagree with each other</h2>
+<div class="row" style="align-items: stretch;">
+<div class="card grow stage" style="--i:0;"><h3>Three readings of one network</h3><p><b>A</b> CNN embedding of 18 / 22 units → RF<br><b>B</b> CNN-ranked subset of the original features → RF<br><b>C</b> the literal 13-neuron sigmoid MLP of Eqs. 1–8 → RF</p></div>
+<div class="card grow stage" style="--i:1;"><h3>Numbers that cannot share a test set</h3><p>Figs. 5–8 imply attack shares of 10 %, 33 %, 56 % and 57 % for four methods on the “same” KDD99 test set.<br>Table 12 vs Figs. 5–8: recall 95.62 vs 92.12 %. Table 13: test accuracy 84.36 %.</p></div>
+<div class="card grow stage" style="--i:2;"><h3>Content from another method</h3><p>Figs. 10–11 discuss one-class SVMs and a kernel γ. The complexity section cites a “reservoir” and a “spike-to-stream block”. Table 8’s “Proposed” row duplicates NBFs.</p></div>
+</div>
+<p class="source">Implied attack share p = (1 − acc) / [(1 − R) + R(1 − P)/P], assuming binary metrics on one test set (src/paper_consistency.py).</p>
+<aside>Before reproducing anything we read the paper closely. Three things matter. First, the feature reducer is not defined, so we run three readings. Second, the reported numbers are internally inconsistent: from accuracy, precision and recall you can back out the attack share of the test set, and the rows of one figure imply wildly different shares. Third, parts of the evaluation describe a different method. This is Task 3 material: it tells us exact reproduction of every number is impossible.</aside>
+</section>

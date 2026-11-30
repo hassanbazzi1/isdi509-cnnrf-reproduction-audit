@@ -1,0 +1,16 @@
+<section id="verdicts">
+<p class="eyebrow">Part C · Verdict per claim</p>
+<h2>Two claims hold with qualifications, six do not</h2>
+<table class="data tight">
+<tr><th style="width: 34%;">Claim</th><th style="width: 22%;">Verdict</th><th style="width: 44%;">Why</th></tr>
+<tr><td>C1 97 % accuracy on KDD99</td><td>Holds, qualified</td><td>99.85 % on random split; 92.6 % on later data</td></tr>
+<tr><td>C2 CNN reduction helps RF</td><td>Does not hold</td><td>Plain RF beats CNN-RF in every reading</td></tr>
+<tr><td>C3 beats baselines</td><td>Does not hold</td><td>Tree, boosting, RF beat CNN-RF</td></tr>
+<tr><td>C4 efficient</td><td>Does not hold</td><td>16× slower inference than plain RF</td></tr>
+<tr><td>C5 carries over to UNSW-NB15</td><td>Holds, qualified</td><td>Matched, but FPR 33 % and a TTL artifact</td></tr>
+<tr><td>C6 handles class imbalance</td><td>Does not hold</td><td>Backdoor 9 %, Analysis 13 % recall</td></tr>
+<tr><td>C7 detects new attacks</td><td>Does not hold</td><td>42.7 % of unseen attack types</td></tr>
+<tr><td>C8 deployable</td><td>Does not hold</td><td>Base rate, drift, TTL evasion, cost</td></tr>
+</table>
+<aside>Verdicts use the brief’s four categories. The two qualified passes are the raw performance numbers, which do reproduce under the paper’s protocol. Everything that says the method is better, cheaper, robust or deployable fails our tests.</aside>
+</section>

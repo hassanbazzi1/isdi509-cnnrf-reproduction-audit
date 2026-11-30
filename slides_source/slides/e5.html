@@ -1,0 +1,12 @@
+<section id="e5" class="alt">
+<p class="eyebrow">Part B · E5 · P7 measures, P8 base rate fallacy</p>
+<h2>At realistic attack rates, most alarms are false</h2>
+<div class="row" style="align-items: flex-start;">
+<img src="/_blob/91f85d1588b07c345a8dd0027c761959" alt="Line chart: expected precision of CNN-RF alarms against attack prevalence on a log scale, for KDD99 and UNSW-NB15 under random and separately collected test sets. Precision falls steeply below 10 % prevalence, most for UNSW-NB15." style="width: 980px; height: 620px; object-fit: contain;">
+<div class="col grow">
+<div class="card"><p class="label">Real alarms at 1 % attack prevalence</p><p class="big bad">34 %</p><p class="label">KDD99 <code>corrected</code></p><p class="big bad">2.9 %</p><p class="label">UNSW-NB15 official test</p></div>
+<div class="card"><p class="label">The paper reports 98.46 % precision, measured on a test set that is 24–64 % attacks, and no false-positive rate.</p></div>
+</div>
+</div>
+<aside>Precision depends on how rare attacks are. Using the measured true- and false-positive rates, we recompute it for realistic attack shares. On the official UNSW-NB15 split the false-positive rate is 33 %, so at 1 % prevalence 97 of every 100 alarms are false. This is Arp’s base rate fallacy: the paper’s 98 % precision describes its test set, not an operator’s day.</aside>
+</section>

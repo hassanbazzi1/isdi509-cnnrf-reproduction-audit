@@ -1,0 +1,18 @@
+<section id="audit">
+<p class="eyebrow">Task 4 · Part A desk audit (frozen) and Part C update</p>
+<h2>Desk audit found 7 of 10 pitfalls; after testing, 9 are present</h2>
+<table class="data tight">
+<tr><th style="width: 27%;">Pitfall</th><th style="width: 22%;">Desk audit (frozen)</th><th style="width: 51%;">After experiments</th></tr>
+<tr><td>P1 Sampling bias</td><td>Present (discussed)</td><td>Present: −7 to −8 points on separately collected data</td></tr>
+<tr><td>P2 Label inaccuracy</td><td>Unclear from text</td><td>Partly present: 15.7 % of UNSW records clash with an identical vector</td></tr>
+<tr><td>P3 Data snooping</td><td>Partly present</td><td>Present: temporal split, 45 % duplicate test rows</td></tr>
+<tr><td>P4 Spurious correlations</td><td>Unclear from text</td><td>Present: source TTL alone gives 87 %</td></tr>
+<tr><td>P5 Biased parameters</td><td>Unclear from text</td><td>Unclear (not testable from the text)</td></tr>
+<tr><td>P6 Inappropriate baseline</td><td>Present</td><td>Present: plain RF beats CNN-RF</td></tr>
+<tr><td>P7 Performance measures</td><td>Partly present</td><td>Present: accuracy hides a 33 % FPR</td></tr>
+<tr><td>P8 Base rate fallacy</td><td>Present</td><td>Present: 3–34 % precision at 1 % prevalence</td></tr>
+<tr><td>P9 Lab-only evaluation</td><td>Present (discussed)</td><td>Present: 16× slower inference, drift</td></tr>
+<tr><td>P10 Threat model</td><td>Present</td><td>Present: TTL change evades 24 % of detections</td></tr>
+</table>
+<aside>The middle column was written from the paper alone, before any experiment, and is frozen. The right column is our Part C update. P2, P3 and P4 moved up after testing; P5 stays unclear because we cannot know what the authors tuned on. Agreement between our two independent audits before discussion: [__ / 10].</aside>
+</section>

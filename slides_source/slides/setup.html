@@ -1,0 +1,16 @@
+<section id="setup" class="alt">
+<p class="eyebrow">Task 2 · Reproduction set-up</p>
+<h2>Same data, same forest, five seeds, every open choice written down</h2>
+<table class="data tight">
+<tr><th style="width: 22%;">Dataset</th><th style="width: 46%;">Version</th><th style="width: 16%;">Records</th><th style="width: 16%;">Attack share</th></tr>
+<tr><td>KDD Cup 99</td><td>full file, exact duplicates removed</td><td>1,074,992</td><td>24.4 %</td></tr>
+<tr><td>KDD99 corrected</td><td>official later test set (E2)</td><td>77,291</td><td>38.0 %</td></tr>
+<tr><td>UNSW-NB15</td><td>official partition, pooled</td><td>257,673</td><td>63.9 %</td></tr>
+<tr><td>UNSW-NB15 full</td><td>49 columns incl. IPs, ports, times (E2/E3)</td><td>2,280,090</td><td>–</td></tr>
+</table>
+<div class="row">
+<div class="col grow"><h3>Fixed by the paper</h3><p class="small">One-hot + Min-Max · RF 50 trees, depth 20, 1,500 leaves · Adam 1e-3, batch 128, ≤ 100 epochs, patience 10 · 80/10/10 split</p></div>
+<div class="col grow"><h3>Our choices (18 logged)</h3><p class="small">Seeds 0–4 · CNN architecture · fits on training data only · PyTorch on CPU · reducer trained on ≤ 200k rows · baselines on the same split</p></div>
+</div>
+<aside>Everything the paper fixes we use as given. Everything it leaves open is in docs/open_choices.md. The main deviations are hardware: we had no GPU, so the network trains on a 200,000-row subsample of KDD99, while the forest still uses all rows. One flag removes that cap on Colab.</aside>
+</section>

@@ -1,0 +1,10 @@
+<section id="dos" class="alt">
+<p class="eyebrow">Part C · Three recommendations, in Arp et al.’s “dos” style</p>
+<h2>What we would ask the authors to do</h2>
+<div class="col" style="gap: 20px;">
+<div class="card stage" style="--i:0; padding: 26px 36px; gap: 10px;"><h3>1 · Do evaluate on data the model could not have seen</h3><p style="font-size: 26px;">KDD99 <code>corrected</code>, the UNSW-NB15 test partition or a later capture. De-duplicate, fit every pre-processing step on training data only, and name the protocol behind each number.</p></div>
+<div class="card stage" style="--i:1; padding: 26px 36px; gap: 10px;"><h3>2 · Do compare against simple baselines, and publish the code</h3><p style="font-size: 26px;">The forest on all features, a decision tree, a one-feature threshold, on the same split. A network stage must beat the forest it feeds. Release code, seeds and variance.</p></div>
+<div class="card stage" style="--i:2; padding: 26px 36px; gap: 10px;"><h3>3 · Do report what an operator will live with</h3><p style="font-size: 26px;">FPR, MCC, TPR at low FPR, precision at ≤ 1 % attack prevalence. Name the features the model relies on (here TTL) and test an attacker who controls them.</p></div>
+</div>
+<aside>In the constructive spirit of Arp et al.: each recommendation maps to pitfalls we confirmed. One covers P1 and P3, two covers P6 and reproducibility, three covers P7, P8, P4 and P10.</aside>
+</section>

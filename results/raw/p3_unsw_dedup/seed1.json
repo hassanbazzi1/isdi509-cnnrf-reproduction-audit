@@ -1,0 +1,200 @@
+{
+ "config": {
+  "tag": "p3_unsw_dedup",
+  "dataset": "unsw",
+  "task": "binary",
+  "split": "random",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "models": [
+   "CNN-RF",
+   "RF-paper-all"
+  ],
+  "drop": null,
+  "only": null,
+  "with_ids": false,
+  "resample": false,
+  "leak": false,
+  "no_dedup": false,
+  "dedup": true,
+  "evasion": false,
+  "batch_size": 1024,
+  "max_epochs": 30,
+  "reducer_max_train": 200000,
+  "force": false
+ },
+ "seed": 1,
+ "info": {
+  "cat_cols": [
+   "proto",
+   "service",
+   "state"
+  ],
+  "num_cols": [
+   "dur",
+   "spkts",
+   "dpkts",
+   "sbytes",
+   "dbytes",
+   "rate",
+   "sttl",
+   "dttl",
+   "sload",
+   "dload",
+   "sloss",
+   "dloss",
+   "sinpkt",
+   "dinpkt",
+   "sjit",
+   "djit",
+   "swin",
+   "stcpb",
+   "dtcpb",
+   "dwin",
+   "tcprtt",
+   "synack",
+   "ackdat",
+   "smean",
+   "dmean",
+   "trans_depth",
+   "response_body_len",
+   "ct_srv_src",
+   "ct_state_ttl",
+   "ct_dst_ltm",
+   "ct_src_dport_ltm",
+   "ct_dst_sport_ltm",
+   "ct_dst_src_ltm",
+   "is_ftp_login",
+   "ct_ftp_cmd",
+   "ct_flw_http_mthd",
+   "ct_src_ltm",
+   "ct_srv_dst",
+   "is_sm_ips_ports"
+  ],
+  "classes": [
+   "normal",
+   "attack"
+  ],
+  "dedup_removed": 94928,
+  "test_rows_with_copy_in_train": 0.07176651305683564,
+  "n_train": 130196,
+  "n_val": 16274,
+  "n_test": 16275,
+  "d_in": 196,
+  "train_class_counts": [
+   68578,
+   61618
+  ],
+  "test_class_counts": [
+   8572,
+   7703
+  ]
+ },
+ "models": {
+  "CNN-RF": {
+   "accuracy": 0.8799385560675883,
+   "precision": 0.8799735624586913,
+   "recall": 0.8642087498377256,
+   "f1": 0.87201991092481,
+   "mcc": 0.7590816749729606,
+   "fpr": 0.10592627158189453,
+   "tn": 7664,
+   "fp": 908,
+   "fn": 1046,
+   "tp": 6657,
+   "n_test": 16275,
+   "attack_share": 0.4733026113671275,
+   "precision_at_pi_0.1": 0.4754812989823079,
+   "precision_at_pi_0.01": 0.07613563824549714,
+   "precision_at_pi_0.001": 0.008100598605403285,
+   "roc_auc": 0.9644444210880985,
+   "pr_auc": 0.9610278832613429,
+   "tpr_at_fpr_0.01": 0.6226145657536025,
+   "tpr_at_fpr_0.001": 0.40308970530961963,
+   "fit_time_s": 160.76550980000047,
+   "predict_time_s": 0.12077059999955964,
+   "flows_per_s": 134759.61864940095,
+   "reducer_epochs": 30,
+   "reducer_train_time_s": 157.90254920000007,
+   "reducer_batch": 1024,
+   "reducer_train_rows": 130196,
+   "rf_fit_time_s": 1.7845130000005156,
+   "embed_test_time_s": 0.08683659999951487,
+   "rf_predict_time_s": 0.03393400000004476,
+   "predict_time_cpu_s": 0.14305270000022574,
+   "model_bytes": 12070331,
+   "n_reduced": 22
+  },
+  "RF-paper-all": {
+   "accuracy": 0.9190168970814132,
+   "precision": 0.9100834938985228,
+   "recall": 0.9197715175905491,
+   "f1": 0.9149018595041323,
+   "mcc": 0.8377010348110941,
+   "fpr": 0.081661222585161,
+   "tn": 7872,
+   "fp": 700,
+   "fn": 618,
+   "tp": 7085,
+   "n_test": 16275,
+   "attack_share": 0.4733026113671275,
+   "precision_at_pi_0.1": 0.5558463766566674,
+   "precision_at_pi_0.01": 0.10214879637141684,
+   "precision_at_pi_0.001": 0.011148835820606625,
+   "roc_auc": 0.9816928838955848,
+   "pr_auc": 0.980335073823417,
+   "tpr_at_fpr_0.01": 0.7685317408801765,
+   "tpr_at_fpr_0.001": 0.5566662339348306,
+   "fit_time_s": 1.8771408000002339,
+   "predict_time_s": 0.043800000000373984,
+   "flows_per_s": 371575.34246258077,
+   "model_bytes": 12013291,
+   "top_features": [
+    [
+     "ct_state_ttl",
+     0.12497172274082839
+    ],
+    [
+     "sttl",
+     0.10158592696051207
+    ],
+    [
+     "state",
+     0.05747645896425387
+    ],
+    [
+     "dttl",
+     0.055773190162940835
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.04703673027475806
+    ],
+    [
+     "ct_srv_dst",
+     0.039311606858514606
+    ],
+    [
+     "sload",
+     0.0381720194769908
+    ],
+    [
+     "ct_srv_src",
+     0.03611665310727722
+    ],
+    [
+     "sbytes",
+     0.032633177877974186
+    ],
+    [
+     "dload",
+     0.032569475220901395
+    ]
+   ]
+  }
+ },
+ "wall_time_s": 165.46346930000072
+}

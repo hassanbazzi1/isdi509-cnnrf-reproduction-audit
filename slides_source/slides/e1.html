@@ -1,0 +1,11 @@
+<section id="e1" class="alt">
+<p class="eyebrow">Part B · E1 / E1b · P3 data snooping</p>
+<h2>Where the test set comes from decides the score</h2>
+<div class="row" style="align-items: stretch;">
+<div class="card grow stage" style="--i:0;"><h3>Re-sampling before the split</h3><p class="big bad">+14.5</p><p class="label">macro-F1 points on KDD99 5-class (85.2 → 99.7); U2R recall 73 → 100 %. UNSW-NB15 10-class: +12.9.</p></div>
+<div class="card grow stage" style="--i:1;"><h3>Same leak, binary task</h3><p class="big">−0.06</p><p class="label">accuracy points: invisible in the binary headline, as predicted.</p></div>
+<div class="card grow stage" style="--i:2;"><h3>Duplicates across a random split</h3><p class="big bad">45 %</p><p class="label">of UNSW-NB15 test rows have an exact copy in training. Removing duplicates costs RF 2.6 and CNN-RF 4.3 accuracy points.</p></div>
+</div>
+<p class="lead">Both effects inflate exactly the claims the paper makes about rare classes (C6) and generalisation (C3, C5).</p>
+<aside>E1 tests Arp’s “test snooping”: we deliberately fit the scaler and the over/under-sampling on all data before splitting. Over-sampled copies of rare attacks land in both train and test, and the rare-class scores jump. In the binary task the effect is negligible, so a binary headline would never show it. E1b was added after we found that 37 % of the pooled UNSW partition are exact duplicates: a random split then tests on near-copies of training rows.</aside>
+</section>

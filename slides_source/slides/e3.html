@@ -1,0 +1,13 @@
+<section id="e3" class="alt">
+<p class="eyebrow">Part B · E3 / E7 · P4 spurious correlations, P10 threat model</p>
+<h2>One packet header field nearly solves UNSW-NB15, and an attacker controls it</h2>
+<div class="row" style="align-items: flex-start; gap: 40px;">
+<img src="/_blob/0a94d9b6745fb7c7996e1261f706b8ba" alt="Bar chart: share of UNSW-NB15 records per source TTL value. Normal traffic mostly at TTL 31; attacks almost entirely at 254 and 62." style="width: 820px; height: 480px; object-fit: contain;">
+<div class="col grow" style="gap: 16px;">
+<div class="card" style="padding: 20px 28px; gap: 6px;"><p class="big bad" style="font-size: 52px;">87.2 %</p><p class="label" style="font-size: 24px;">accuracy from source TTL alone, one threshold (E3a, confirmed)</p></div>
+<div class="card" style="padding: 20px 28px; gap: 6px;"><p class="big" style="font-size: 52px;">−0.3</p><p class="label" style="font-size: 24px;">F1 points when TTL fields are removed: the signal is redundant (E3b, refuted)</p></div>
+<div class="card" style="padding: 20px 28px; gap: 6px;"><p class="big bad" style="font-size: 52px;">93.9 → 69.7 %</p><p class="label" style="font-size: 24px;">CNN-RF attack recall once the attacker sets TTL to the usual benign value (E7)</p></div>
+</div>
+</div>
+<aside>The IXIA testbed generated attack traffic with distinctive TTL values, so the label can be read off one header field. Removing the TTL columns barely hurts, because other fields carry the same information. That refutes our hypothesis E3b but does not clear the pitfall. E7 shows the dependence is real: an attacker who sets the TTL of their own packets evades a quarter of detections. In the full release, every attack also comes from a single /24 subnet.</aside>
+</section>

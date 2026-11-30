@@ -1,0 +1,303 @@
+{
+ "config": {
+  "tag": "repro_kdd_multiclass",
+  "dataset": "kdd",
+  "task": "multiclass",
+  "split": "random",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "models": [
+   "CNN-RF",
+   "RF-paper-all"
+  ],
+  "drop": null,
+  "only": null,
+  "with_ids": false,
+  "resample": false,
+  "leak": false,
+  "no_dedup": false,
+  "dedup": false,
+  "evasion": false,
+  "batch_size": 1024,
+  "max_epochs": 30,
+  "reducer_max_train": 200000,
+  "force": false
+ },
+ "seed": 0,
+ "info": {
+  "cat_cols": [
+   "protocol_type",
+   "service",
+   "flag"
+  ],
+  "num_cols": [
+   "duration",
+   "src_bytes",
+   "dst_bytes",
+   "land",
+   "wrong_fragment",
+   "urgent",
+   "hot",
+   "num_failed_logins",
+   "logged_in",
+   "num_compromised",
+   "root_shell",
+   "su_attempted",
+   "num_root",
+   "num_file_creations",
+   "num_shells",
+   "num_access_files",
+   "num_outbound_cmds",
+   "is_host_login",
+   "is_guest_login",
+   "count",
+   "srv_count",
+   "serror_rate",
+   "srv_serror_rate",
+   "rerror_rate",
+   "srv_rerror_rate",
+   "same_srv_rate",
+   "diff_srv_rate",
+   "srv_diff_host_rate",
+   "dst_host_count",
+   "dst_host_srv_count",
+   "dst_host_same_srv_rate",
+   "dst_host_diff_srv_rate",
+   "dst_host_same_src_port_rate",
+   "dst_host_srv_diff_host_rate",
+   "dst_host_serror_rate",
+   "dst_host_srv_serror_rate",
+   "dst_host_rerror_rate",
+   "dst_host_srv_rerror_rate"
+  ],
+  "classes": [
+   "normal",
+   "dos",
+   "probe",
+   "r2l",
+   "u2r"
+  ],
+  "test_rows_with_copy_in_train": 2.7906976744186048e-05,
+  "n_train": 859993,
+  "n_val": 107499,
+  "n_test": 107500,
+  "d_in": 122,
+  "train_class_counts": [
+   650251,
+   197813,
+   11088,
+   799,
+   42
+  ],
+  "test_class_counts": [
+   81282,
+   24727,
+   1386,
+   100,
+   5
+  ]
+ },
+ "models": {
+  "CNN-RF": {
+   "accuracy": 0.9983906976744186,
+   "macro_precision": 0.9858549119393256,
+   "macro_recall": 0.8019826714510883,
+   "macro_f1": 0.8399711559509406,
+   "weighted_f1": 0.9983706285072387,
+   "mcc": 0.9957076112139938,
+   "n_test": 107500,
+   "confusion": [
+    [
+     81260,
+     4,
+     14,
+     4,
+     0
+    ],
+    [
+     92,
+     24632,
+     3,
+     0,
+     0
+    ],
+    [
+     30,
+     5,
+     1350,
+     1,
+     0
+    ],
+    [
+     16,
+     0,
+     0,
+     84,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "support": {
+    "normal": 81282,
+    "dos": 24727,
+    "probe": 1386,
+    "r2l": 100,
+    "u2r": 5
+   },
+   "recall_normal": 0.9997293373686671,
+   "precision_normal": 0.9982555711161888,
+   "recall_dos": 0.9961580458607999,
+   "precision_dos": 0.9996347550829917,
+   "recall_probe": 0.974025974025974,
+   "precision_probe": 0.9875640087783467,
+   "recall_r2l": 0.84,
+   "precision_r2l": 0.9438202247191011,
+   "recall_u2r": 0.2,
+   "precision_u2r": 1.0,
+   "bin_accuracy": 0.9984744186046511,
+   "bin_precision": 0.999157023526707,
+   "bin_recall": 0.9945838736745747,
+   "bin_f1": 0.9968652037617555,
+   "bin_mcc": 0.9958616970816525,
+   "bin_fpr": 0.00027066263133289044,
+   "fit_time_s": 203.76415890000044,
+   "predict_time_s": 1.2415860000000976,
+   "flows_per_s": 86582.80618498562,
+   "reducer_epochs": 30,
+   "reducer_train_time_s": 149.25925749999988,
+   "reducer_batch": 1024,
+   "reducer_train_rows": 200000,
+   "rf_fit_time_s": 48.74318670000048,
+   "embed_test_time_s": 1.1079509000001053,
+   "rf_predict_time_s": 0.13363509999999224,
+   "predict_time_cpu_s": 0.7170164999997723,
+   "model_bytes": 7368994,
+   "n_reduced": 18
+  },
+  "RF-paper-all": {
+   "accuracy": 0.9996837209302326,
+   "macro_precision": 0.9971733561588861,
+   "macro_recall": 0.8199513184839121,
+   "macro_f1": 0.8548966845126488,
+   "weighted_f1": 0.9996690996950427,
+   "mcc": 0.9991568980327916,
+   "n_test": 107500,
+   "confusion": [
+    [
+     81277,
+     0,
+     4,
+     1,
+     0
+    ],
+    [
+     2,
+     24725,
+     0,
+     0,
+     0
+    ],
+    [
+     14,
+     0,
+     1372,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     0,
+     91,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "support": {
+    "normal": 81282,
+    "dos": 24727,
+    "probe": 1386,
+    "r2l": 100,
+    "u2r": 5
+   },
+   "recall_normal": 0.9999384857656062,
+   "precision_normal": 0.9996433227560082,
+   "recall_dos": 0.9999191167549643,
+   "precision_dos": 1.0,
+   "recall_probe": 0.98989898989899,
+   "precision_probe": 0.997093023255814,
+   "recall_r2l": 0.91,
+   "precision_r2l": 0.9891304347826086,
+   "recall_u2r": 0.2,
+   "precision_u2r": 1.0,
+   "bin_accuracy": 0.9996837209302326,
+   "bin_precision": 0.9998091165915859,
+   "bin_recall": 0.9988938896941033,
+   "bin_f1": 0.9993512935968862,
+   "bin_mcc": 0.9991423593024963,
+   "bin_fpr": 6.151423439383874e-05,
+   "fit_time_s": 17.68929389999994,
+   "predict_time_s": 0.16957259999981034,
+   "flows_per_s": 633946.7579085315,
+   "model_bytes": 5930915,
+   "top_features": [
+    [
+     "diff_srv_rate",
+     0.18634174260484815
+    ],
+    [
+     "same_srv_rate",
+     0.16927938814628682
+    ],
+    [
+     "dst_host_srv_count",
+     0.08277586068294125
+    ],
+    [
+     "count",
+     0.07046856366467133
+    ],
+    [
+     "flag",
+     0.0692692225074951
+    ],
+    [
+     "dst_host_srv_serror_rate",
+     0.06472329116568509
+    ],
+    [
+     "service",
+     0.06305026014178891
+    ],
+    [
+     "dst_host_serror_rate",
+     0.052633111879130244
+    ],
+    [
+     "dst_host_diff_srv_rate",
+     0.04312107228617213
+    ],
+    [
+     "dst_host_same_srv_rate",
+     0.03768146191452496
+    ]
+   ]
+  }
+ },
+ "wall_time_s": 234.88525169999957
+}

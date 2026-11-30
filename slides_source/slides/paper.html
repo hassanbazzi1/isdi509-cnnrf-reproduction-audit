@@ -1,0 +1,17 @@
+<section id="paper">
+<p class="eyebrow">The paper</p>
+<h2>A neural network shrinks the features, a Random Forest decides</h2>
+<div class="row" style="align-items: stretch; gap: 0px;">
+<div class="card grow stage" style="--i:0;"><h3>Connection record</h3><p>KDD99: 41 fields<br>UNSW-NB15: 49 fields</p></div>
+<x-shape kind="arrow-right" style="background: var(--rule); width: 72px; height: 40px; align-self: center;"></x-shape>
+<div class="card grow stage" style="--i:1;"><h3>One-hot + Min-Max</h3><p>“where necessary”: re-sampling</p></div>
+<x-shape kind="arrow-right" style="background: var(--rule); width: 72px; height: 40px; align-self: center;"></x-shape>
+<div class="card grow stage" style="--i:2; border-color: var(--accent-fill);"><h3>“CNN” reducer</h3><p>41 → 18 / 49 → 22 features<br>Adam, batch 128, 100 epochs</p></div>
+<x-shape kind="arrow-right" style="background: var(--rule); width: 72px; height: 40px; align-self: center;"></x-shape>
+<div class="card grow stage" style="--i:3;"><h3>Random Forest</h3><p>50 trees, depth 20, 1,500 leaves</p></div>
+<x-shape kind="arrow-right" style="background: var(--rule); width: 72px; height: 40px; align-self: center;"></x-shape>
+<div class="card grow stage" style="--i:4;"><h3>Attack / normal</h3><p>“97 % accuracy, &gt; 98 % precision”</p></div>
+</div>
+<p class="lead">The argument: removing irrelevant features makes the forest both more accurate and faster.</p>
+<aside>Walk through the pipeline left to right. Stress the orange box: the paper calls it both a conventional and a convolutional neural network, gives equations for a 13-neuron MLP, and never says how its output becomes 18 or 22 features. That gap drives our three readings.</aside>
+</section>

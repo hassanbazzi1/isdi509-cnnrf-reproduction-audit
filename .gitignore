@@ -1,0 +1,8 @@
+*.pyc
+.claude/
+.preview/
+.venv/
+__pycache__/
+data/
+logs/
+results/raw/*/log.txt

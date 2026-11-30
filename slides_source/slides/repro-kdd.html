@@ -1,0 +1,16 @@
+<section id="repro-kdd">
+<p class="eyebrow">Task 2 · KDD99, binary, random 80/10/10, 5 seeds</p>
+<h2>On the paper’s protocol we beat the paper, and plain RF beats us</h2>
+<table class="data tight">
+<tr><th style="width: 46%;">Model</th><th style="width: 13%;">Accuracy</th><th style="width: 13%;">Precision</th><th style="width: 13%;">Recall</th><th style="width: 15%;">F1</th></tr>
+<tr><td>Paper: CNN-RF (Table 12)</td><td>97.36</td><td>98.46</td><td>95.62</td><td>96.27</td></tr>
+<tr><td>Paper: RF without reduction (Table 12)</td><td>89.00</td><td>90.21</td><td>88.16</td><td>89.32</td></tr>
+<tr><td>Ours: CNN-RF, reading A (embedding)</td><td>99.85</td><td>99.86</td><td>99.54</td><td>99.70</td></tr>
+<tr><td>Ours: CNN-RF, reading B (feature subset)</td><td>99.95</td><td>99.93</td><td>99.85</td><td>99.89</td></tr>
+<tr><td>Ours: MLP13-RF, reading C (Eqs. 1–8)</td><td>99.89</td><td>99.91</td><td>99.63</td><td>99.77</td></tr>
+<tr><td>Ours: RF on all features, paper’s settings</td><td>99.97</td><td>99.98</td><td>99.88</td><td>99.93</td></tr>
+<tr><td>Ours: one-threshold stump (same_srv_rate)</td><td>97.88</td><td>98.87</td><td>92.34</td><td>95.50</td></tr>
+</table>
+<p class="source">Percent, mean of seeds 0–4 (s.d. ≤ 0.07). 1,074,992 unique records; 859,993 train / 107,500 test.</p>
+<aside>Three points. One: every reading of the network beats the paper’s 97.36 %. Two: the paper’s own plain-RF baseline at 89 % is impossible to reproduce; with the paper’s RF settings on all features we get 99.97 %. Three: a single threshold on one feature beats the paper’s headline accuracy. So the reduction step adds nothing.</aside>
+</section>

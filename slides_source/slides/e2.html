@@ -1,0 +1,16 @@
+<section id="e2">
+<p class="eyebrow">Part B · E2 · P3 temporal snooping / P1 sampling bias</p>
+<h2>On test data collected separately, CNN-RF loses 7–10 points</h2>
+<table class="data tight">
+<tr><th style="width: 40%;">Test set (CNN-RF)</th><th style="width: 15%;">Accuracy</th><th style="width: 15%;">F1</th><th style="width: 15%;">MCC</th><th style="width: 15%;">Δ F1</th></tr>
+<tr><td>KDD99, random split</td><td>99.84</td><td>99.68</td><td>0.996</td><td>–</td></tr>
+<tr><td>KDD99, official later set `corrected`</td><td>92.62</td><td>89.55</td><td>0.845</td><td>−10.1</td></tr>
+<tr><td>UNSW-NB15, random split</td><td>92.59</td><td>94.20</td><td>0.839</td><td>–</td></tr>
+<tr><td>UNSW-NB15, official testing partition</td><td>84.55</td><td>87.59</td><td>0.711</td><td>−6.6</td></tr>
+</table>
+<div class="row">
+<div class="card grow"><h3>New attacks (claim C7)</h3><p>Only <b>42.7 ± 9.0 %</b> of the 17 attack types absent from training are detected. Plain RF catches 28 %.</p></div>
+<div class="card grow"><h3>Later capture of the same testbed</h3><p>Training on the January UNSW-NB15 session and testing on February costs only 1.2 F1 points: the same testbed, same fingerprint.</p></div>
+</div>
+<aside>The paper splits randomly. Both datasets ship with separately collected test data, and the KDD99 corrected set contains 17 attack types never seen in training. Performance drops by 7 to 10 points, and the claim that the model deals effectively with new attacks fails: fewer than half of the unseen types are caught. The session split of the full UNSW release drops less, which tells us the testbed itself, not time, is the main shift.</aside>
+</section>
