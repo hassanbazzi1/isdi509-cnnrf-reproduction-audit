@@ -52,7 +52,7 @@ Exact reproduction of every reported number is therefore impossible in principle
 | UNSW-NB15 CNN-RF 89.12 / 84.92 / 97.23 / 91.02 (Table 10) | Official partition 84.55 / 78.53 / 99.03 / 87.59 (T2b) | −3 to −6 | Table 10 rows imply a 54–56 % attack share = the official testing partition (55.1 %). Residual: unspecified network, CPU budget. | Explained (protocol), residual partly |
 | UNSW-NB15 CNN-RF 82.70 / 76.61 / 96.78 / 86.99 (Table 13) | Official partition 84.55 / 78.53 / 99.03 / 87.59 (T2b) | +0.6 to +2.3 | Same protocol. | Explained |
 | UNSW-NB15 10-class 67.03 % acc, F1 52.36 % (Table 11) | CNN-RF 79.76 % acc, 45.69 % macro-F1 (T3) | +12.7 acc | Paper's F1 inconsistent with its P and R; averaging unstated. | Unexplained |
-| CNN-RF ≈ RF cost: 14.21 s vs 12.45 s (Table 12) | Training 230 s vs 13.5 s; inference 16× slower (T8) | – | Different hardware (GPU vs CPU), undefined timing protocol. The network adds cost on any hardware. | Partly explained |
+| CNN-RF ≈ RF cost: 14.21 s vs 12.45 s (Table 12) | KDD99: training 230 s vs 13.5 s, inference 16× slower; UNSW-NB15: 10× slower (T8) | – | Different hardware (GPU vs CPU), undefined timing protocol. The network adds cost on any hardware. | Partly explained |
 
 ## 5. Sensitivity
 

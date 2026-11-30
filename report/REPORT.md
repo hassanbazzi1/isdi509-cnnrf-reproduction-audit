@@ -1,4 +1,4 @@
-<!-- Exported from the shared report doc; regenerate numbers with `python run_all.py`. -->
+<!-- Exported from the shared report doc; numbers regenerate with `python run_all.py`. -->
 # Reproducing and auditing a CNN–Random Forest intrusion detector
 
 Nov 30, 2026 · [Partner A] · [Partner B]
@@ -13,7 +13,7 @@ We re-implemented the method (no code is released) under three readings of its u
 
 We then audited the paper against the ten pitfalls of Arp et al. and tested nine pre-registered hypotheses.
 
-- The network never helps: plain RF on all features is better on both datasets and 16× faster at prediction.
+- The network never helps: plain RF on all features is better on both datasets and 10–16× faster at prediction.
 - On separately collected test data, accuracy falls by 7–8 points, and fewer than half of unseen attack types are caught.
 - A single testbed artifact, the source TTL, gives 87 % accuracy on UNSW-NB15. An attacker who changes it evades a quarter of detections.
 - At a realistic 1 % attack rate, only 3–34 % of alarms are real.
@@ -128,19 +128,7 @@ The three readings of the reducer agree on the conclusion. B (a CNN-ranked subse
 
 ## 4. Reproducibility analysis
 
-The paper cannot be reproduced number-for-number, and no single protocol could produce all its numbers. The protocol behind most of them can still be identified, and our results agree with it where it can. Each gap is listed below with its likely cause, or marked unexplained.
-
-### Every gap, explained or not
-
-| Reported (paper) | Ours | Gap | Cause | Status |
-| --- | --- | --- | --- | --- |
-| KDD99 CNN-RF accuracy 97.36 % (Table 12) | 99.85 ± 0.02 % (random split) | +2.5 | The paper's metrics imply a 45 % attack share in its test set; a random split of de-duplicated KDD99 has 24 %. The test set differs, and the protocol is not given. | Partly explained |
-| KDD99 plain RF "RFO" 89.00 % (Table 12) | 99.97 ± 0.01 % | +11.0 | No configuration of the stated forest on KDD99 that we tried gets below 99.9 %. The baseline must have been run differently or copied; its citation points to an unrelated paper. | Unexplained |
-| KDD99 CNN-RF test accuracy 84.36 %, recall 98.44 % (Table 13) | 92.62 % / 83.2 % on the official `corrected` set (E2) | – | Its implied 54 % attack share fits neither our random split (24 %) nor `corrected` (38 %). It would fit NSL-KDD's test set (57 %), but that is an unverified hypothesis. | Unexplained |
-| UNSW-NB15 CNN-RF 89.12 / 84.92 / 97.23 / 91.02 (Table 10) | Official partition: 84.55 / 78.53 / 99.03 / 87.59 | −3 to −6 | Protocol: all Table 10 rows imply a 54–56 % attack share, matching the official testing partition (55.1 %). The remaining gap is plausibly the unspecified network and our CPU training budget. | Explained (protocol); residual partly explained |
-| UNSW-NB15 CNN-RF 82.70 / 76.61 / 96.78 / 86.99 (Table 13) | Official partition: 84.55 / 78.53 / 99.03 / 87.59 | +0.6 to +2.3 | Same protocol as above. | Explained |
-| UNSW-NB15 10-class accuracy 67.03 %, F1 52.36 % (Table 11) | CNN-RF 79.76 % accuracy, 45.69 % macro-F1 | +12.7 acc | The paper's F1 is inconsistent with its own precision and recall (73.06 expected), and the averaging is not stated. | Unexplained |
-| CNN-RF only slightly slower than RF: 14.21 s vs 12.45 s (Table 12) | Training 230 s vs 13.5 s; inference 16× slower | – | Different hardware (their GPU, our CPU) and an undefined timing protocol. With either, the network adds cost that plain RF does not have. | Partly explained |
+The paper cannot be reproduced number-for-number, and no single protocol could produce all its numbers. The protocol behind most of them can still be identified, and our results agree with it where it can. Appendix A lists every gap with its likely cause. In short: the two UNSW-NB15 gaps (Tables 10 and 13) are explained by the evaluation protocol. The KDD99 headline (+2.5 points for us) and the run-time claim are partly explained. Three remain unexplained: the 89 % plain-RF baseline, KDD99 Table 13, and the 10-class Table 11.
 
 ### Internal consistency of the paper
 
@@ -161,20 +149,20 @@ The Random Forest is the only fully specified component. Missing or contradictor
 
 ### 5.1 Part A – Desk audit, frozen before the experiments
 
-The desk audit found seven pitfalls Present or Partly present and three Unclear from text. After the experiments, nine are Present or Partly present and only P5 stays unclear. The "Desk audit" column was fixed from the paper alone before any model was trained (`audit/02_part_a_desk_audit.md`); the last column is the Part C update. Scale and the *(but discussed)* tag follow Arp et al. §3.
+The desk audit found seven pitfalls Present or Partly present and three Unclear from text. After the experiments, nine are Present or Partly present and only P5 stays unclear. The "Desk audit" column was fixed from the paper alone before any model was trained (`audit/02_part_a_desk_audit.md`); the last column is the Part C update. Scale and the *(but discussed)* tag follow Arp et al. §3. The evidence behind each frozen classification is in Appendix B.
 
-| ID | Pitfall | Desk audit (frozen) | Evidence in the paper | Claims | Impact | After experiments |
-| --- | --- | --- | --- | --- | --- | --- |
-| P1 | Sampling bias | Present *(but discussed)* | Lab captures (DARPA 1998 testbed; IXIA generator, called "real-world traffic"); class ratios re-sampled "where necessary"; \~80 % attacks in raw KDD99 | C1 C3 C5 C7 C8 | High | **Present.** Scores fall 7–8 points on separately collected test data (E2), and the UNSW-NB15 testbed leaves a TTL fingerprint (E3) |
-| P2 | Label inaccuracy | Unclear from text | Labels taken as shipped; no checks or discussion | C1–C5 | Medium | **Partly present.** 15.7 % of UNSW-NB15 records share their exact feature vector with a record of another attack category (0.68 % with the opposite binary label); KDD99 negligible |
-| P3 | Data snooping | Partly present | Random split of time-ordered captures; official later test sets unused; scaling on "training and testing data"; re-sampling order not given | C1 C2 C3 C5 C7 | High | **Present.** Temporal: −7.2 / −8.0 accuracy points (E2). Duplicates: 45 % of UNSW-NB15 test rows have a copy in training, worth +2.5 to +4.3 points (E1b). Re-sampling before the split would add +12 to +15 macro-F1 (E1); whether the paper did this is unknowable |
-| P4 | Spurious correlations | Unclear from text | Selected features never named; UNSW-NB15 "49 features" include IPs, ports and timestamps; no explanation | C1 C2 C3 C5 | High | **Present.** Source TTL alone gives 87.2 % accuracy (E3a) and is the forest's top feature; in the full release every attack flow comes from one /24 source subnet, 88 % of whose flows are attacks; removing TTL costs only 0.3 F1 because the signal is redundant (E3b) |
-| P5 | Biased parameter selection | Unclear from text | Grid search and "trial and error" without saying which data; a validation split exists | C1 C2 C3 | Medium | **Unclear (not testable).** We cannot recover what was tuned on what; our pipeline tunes nothing on test data |
-| P6 | Inappropriate baseline | Present | Older, loosely defined baselines with unrelated citations; RFO at 89 %; no non-learning baseline; cross-dataset comparisons (Table 8) | C2 C3 C4 | High | **Present.** RF on all features beats CNN-RF on both datasets. A one-threshold stump (97.88 %) beats the paper's headline accuracy (E4) |
-| P7 | Inappropriate measures | Partly present | Accuracy headline; no FPR, MCC, PR curve or TPR at low FPR; MAE/RMSE for a classifier | C1 C3 C6 | Medium | **Present.** Accuracy hides an FPR of 33 % on the official UNSW-NB15 split, and TPR at 0.1 % FPR is 0 % on KDD99 `corrected` (E5) |
-| P8 | Base rate fallacy | Present | False positives never set against a realistic prevalence; "FPR < 12 %" called the desired level | C1 C6 C8 | High | **Present.** At 1 % attack prevalence only 34 % (KDD99 `corrected`) and 2.9 % (UNSW-NB15 official) of alarms are real (E5) |
-| P9 | Lab-only evaluation | Present *(but discussed)* | Times without data size, throughput or hardware context; drift claims untested | C4 C7 C8 | High | **Present.** CNN-RF predicts 16× slower than plain RF (E6), and performance drops on later data (E2) |
-| P10 | Inappropriate threat model | Present | No threat model, evasion or poisoning test; robustness asserted | C8 | Medium | **Present.** Setting the IP TTL of attack flows to the common benign value cuts CNN-RF recall from 93.9 % to 69.7 % (E7) |
+| ID | Pitfall | Desk audit (frozen) | Claims | Impact | After experiments |
+| --- | --- | --- | --- | --- | --- |
+| P1 | Sampling bias | Present *(but discussed)* | C1 C3 C5 C7 C8 | High | **Present:** −7 to −8 points on separately collected data; testbed TTL fingerprint (E2, E3) |
+| P2 | Label inaccuracy | Unclear from text | C1–C5 | Medium | **Partly present:** 15.7 % of UNSW-NB15 records share their feature vector with another attack category |
+| P3 | Data snooping | Partly present | C1 C2 C3 C5 C7 | High | **Present:** temporal split (−7.2 / −8.0); 45 % duplicate test rows (+2.5 to +4.3); leaky re-sampling would add +12 to +15 macro-F1 (E1, E1b, E2) |
+| P4 | Spurious correlations | Unclear from text | C1 C2 C3 C5 | High | **Present:** source TTL alone gives 87.2 %; all attacks come from one /24 subnet; TTL removal costs only 0.3 F1 (E3) |
+| P5 | Biased parameter selection | Unclear from text | C1 C2 C3 | Medium | **Unclear:** not testable from the text |
+| P6 | Inappropriate baseline | Present | C2 C3 C4 | High | **Present:** plain RF beats CNN-RF; a one-threshold stump beats the headline (E4) |
+| P7 | Inappropriate measures | Partly present | C1 C3 C6 | Medium | **Present:** accuracy hides a 33 % FPR; TPR at 0.1 % FPR is 0 % (E5) |
+| P8 | Base rate fallacy | Present | C1 C6 C8 | High | **Present:** 34 % / 2.9 % real alarms at 1 % prevalence (E5) |
+| P9 | Lab-only evaluation | Present *(but discussed)* | C4 C7 C8 | High | **Present:** 10–16× slower inference; drift (E2, E6) |
+| P10 | Inappropriate threat model | Present | C8 | Medium | **Present:** a TTL change cuts recall 93.9 → 69.7 % (E7) |
 
 **Partner agreement.** The two independent audits and the count of identical classifications before discussion are recorded in `audit/02_part_a_desk_audit.md`: \[\_\_ / 10 identical; one line per disagreement – to be completed by the pair\].
 
@@ -198,35 +186,17 @@ Of nine tests (eight pre-registered, one added as an amendment), six confirmed t
 
 - **Data (E1, E1b, E2).** The headline numbers depend on how the test set is drawn. A random split of the paper's data puts near-copies of training rows into the test set. Testing on separately collected traffic costs 7–10 points, and fewer than half of the unseen KDD99 attack types are caught. That is the opposite of claim C7.
 - **Artifacts (E3, E7).** UNSW-NB15 labels can be read off the testbed's TTL values. E3b shows the model has other routes to the label once TTL is removed, so a refuted hypothesis here does not clear P4. E7 shows the dependence is real and exploitable: an attacker who sets TTL on their own packets evades a quarter of detections.
-- **Evaluation (E4–E6).** The CNN adds cost (16× slower inference) and no accuracy over the forest it feeds. Operationally, accuracy hides alarm rates no analyst could work with: at 1 % prevalence, two thirds of KDD99 `corrected` alarms and 97 % of UNSW-NB15 alarms are false.
+- **Evaluation (E4–E6).** The CNN adds cost (10–16× slower inference) and no accuracy over the forest it feeds. Operationally, accuracy hides alarm rates no analyst could work with: at 1 % prevalence, two thirds of KDD99 `corrected` alarms and 97 % of UNSW-NB15 alarms are false.
 
 ![Grouped bars of CNN-RF F1 and MCC under a random split vs. separately collected test data for KDD99, UNSW-NB15 and the full UNSW-NB15 release](../figures/F3_shift.png)
 
 *Figure 2. E2: CNN-RF under the paper's random split (orange) and on separately collected test data (blue).*
 
-![Bar chart of the share of UNSW-NB15 records per source TTL value for normal and attack traffic](../figures/F5_ttl_artifact.png)
-
-*Figure 3. E3: the testbed fingerprint. Normal traffic mostly has source TTL 31; attacks almost only 254 or 62.*
-
-![Bar chart of attack recall for CNN-RF and RF before and after the attacker sets the TTL fields to the most common benign value](../figures/F7_evasion.png)
-
-*Figure 4. E7: attack recall when the attacker sets `sttl` (and `ct_state_ttl`) to the most common benign value (UNSW-NB15, seeds 0–4).*
-
 ![Line chart of expected alarm precision of CNN-RF against attack prevalence on a log scale](../figures/F4_base_rate.png)
 
-*Figure 5. E5: share of CNN-RF alarms that are real attacks as attacks become rare, computed from each setting's measured TPR and FPR.*
+*Figure 3. E5: share of CNN-RF alarms that are real attacks as attacks become rare, computed from each setting's measured TPR and FPR.*
 
-**Full UNSW-NB15 release (2.28 M flows, seeds 0–2).** These runs train on the January capture session (978,482 flows, 2.0 % attacks) and test on the February session (1,192,887 flows, 19.3 % attacks).
-
-| Test | Setting | Random split | January → February | Reading |
-| --- | --- | --- | --- | --- |
-| E2 (H2, UNSW part) | CNN-RF F1 | 96.52 ± 0.25 | 95.30 ± 0.06 | −1.2 points: below the pre-registered 2-point threshold, so refuted for this split. Both sessions come from the same testbed. |
-| E2 | CNN-RF real alarms at 1 % prevalence | – | 33.4 ± 1.2 % | FPR 2.0 %: most alarms still false |
-| E3c (H3c) | RF + IPs, ports, timestamps vs. without: F1 | 98.46 vs 97.66 (+0.80) | 91.67 ± 6.26 vs 96.02 (−4.35) | Confirmed: identifiers help only when train and test share hosts and time, and become harmful and unstable across sessions |
-
-In the full release the forest's two most important features are `ct_state_ttl` and `sttl`, together 37 % of its Gini importance. Once identifiers are allowed, `srcip` and `dstip` join them at the top.
-
-**E0 – our training budget vs. the paper's.** Retraining CNN-RF with batch 128 and up to 100 epochs, as in the paper's Table 5, improves F1 by +0.71 on UNSW-NB15 (94.91 ± 0.07) and +0.13 on KDD99 (99.82 ± 0.03), seeds 0–2, using 77 and 69 epochs on average. CNN-RF still stays below the forest on all features on the same seeds (95.61 and 99.94 F1). Our compute shortcut therefore does not change any verdict.
+**Full release and training budget (Appendix D).** On the full 2.28 M-flow UNSW-NB15 release, training on the January session and testing on February costs CNN-RF only 1.2 F1 points; this part of H2 is refuted, because both sessions come from the same testbed. Adding IPs, ports and timestamps helps a forest by +0.8 F1 on a random split but costs 4.4 points across sessions (H3c confirmed). Re-training with the paper's own budget (E0: batch 128, ≤ 100 epochs) gains +0.71 / +0.13 F1 and still leaves CNN-RF below plain RF.
 
 ### 5.3 Part C – Revised claims
 
@@ -237,23 +207,13 @@ Two claims survive with qualifications, six do not hold, and none holds as state
 | Dataset | Metric | Reported | Reproduced (random split) | Pitfall-corrected |
 | --- | --- | --- | --- | --- |
 | KDD99 | Accuracy | 97.36 | 99.85 ± 0.02 | 92.62 ± 0.34 |
-| KDD99 | Precision | 98.46 | 99.86 ± 0.02 | 96.90 ± 0.11 |
-| KDD99 | Recall | 95.62 | 99.54 ± 0.07 | 83.24 ± 1.03 |
 | KDD99 | F1 | 96.27 | 99.70 ± 0.04 | 89.55 ± 0.54 |
-| KDD99 | MCC | not reported | 0.996 | 0.845 |
-| KDD99 | FPR | not reported | 0.05 | 1.63 |
-| KDD99 | Precision at 1 % attack prevalence | not reported | 95.6 | 34.0 |
+| KDD99 | Real alarms at 1 % attack prevalence | not reported | 95.6 | 34.0 |
 | UNSW-NB15 | Accuracy | 89.12 | 92.52 ± 0.20 | 81.86 ± 0.09 |
-| UNSW-NB15 | Precision | 84.92 | 94.39 ± 0.48 | 76.13 ± 0.14 |
-| UNSW-NB15 | Recall | 97.23 | 93.89 ± 0.58 | 97.68 ± 0.35 |
 | UNSW-NB15 | F1 | 91.02 | 94.13 ± 0.16 | 85.57 ± 0.08 |
-| UNSW-NB15 | MCC | not reported | 0.838 | 0.657 |
-| UNSW-NB15 | FPR | not reported | 9.9 | 37.5 |
-| UNSW-NB15 | Precision at 1 % attack prevalence | not reported | 8.8 | 2.6 |
+| UNSW-NB15 | Real alarms at 1 % attack prevalence | not reported | 8.8 | 2.6 |
 
-![Grouped bars of accuracy, precision, recall and F1 for CNN-RF: reported by the paper, reproduced on a random split, and after pitfall corrections, for KDD99 and UNSW-NB15](../figures/F1_reported_reproduced_corrected.png)
-
-*Figure 6. The three-column comparison as a picture: reported (blue), reproduced on the paper's protocol (orange) and pitfall-corrected (green).*
+Precision, recall, MCC and FPR for all three columns are in Appendix E.
 
 **Verdict per claim.**
 
@@ -262,11 +222,11 @@ Two claims survive with qualifications, six do not hold, and none holds as state
 | C1 – 97.36 % accuracy, 98.46 % precision on KDD99 | Holds with qualifications | Reproduced and exceeded on a random split (99.85 %). On separately collected test data accuracy falls to 92.6 %, and at 1 % prevalence only 34 % of alarms are attacks. |
 | C2 – CNN feature reduction improves RF | Does not hold | RF on all features beats CNN-RF on both datasets under all three readings of the reducer (+0.23 and +1.46 F1). The paper's 89 % plain-RF baseline cannot be reproduced; we get 99.97 %. PCA and GA were not re-run. |
 | C3 – beats NBFS, C4.5, NBTree; best on UNSW-NB15 | Does not hold | The named baselines are not reproducibly defined. A plain decision tree (C4.5's closest analogue), gradient boosting and RF all beat CNN-RF on both datasets. |
-| C4 – computationally efficient | Does not hold | On one machine, CNN-RF trains 17× longer and predicts 16× slower than the forest without the network. |
+| C4 – computationally efficient | Does not hold | On one machine, CNN-RF trains 17× (KDD99) to 100× (UNSW-NB15) longer and predicts 10–16× slower than the forest without the network. |
 | C5 – carries over to UNSW-NB15 (96.72 % DR, 86.99 % F1) | Holds with qualifications | Matched on the official partition (recall 99.0 %, F1 87.6 %), but with a 33 % false-positive rate, and partly by reading a testbed TTL artifact. |
 | C6 – handles class imbalance, fewer false alarms | Does not hold | Rare classes stay poorly detected (UNSW-NB15 Backdoor 9 % and Analysis 13 % recall; 10-class macro-F1 49 %). Large minority-class gains appear only when re-sampling leaks into the test set (E1). |
 | C7 – deals effectively with new attacks | Does not hold | Only 42.7 ± 9.0 % of the 17 attack types unseen in training are detected on KDD99 `corrected`. |
-| C8 – practical for real deployment | Does not hold | Alarm precision collapses at realistic prevalence; performance drops on later data; a TTL change evades a quarter of detections; inference is 16× slower than plain RF. |
+| C8 – practical for real deployment | Does not hold | Alarm precision collapses at realistic prevalence; performance drops on later data; a TTL change evades a quarter of detections; inference is 10–16× slower than plain RF. |
 
 **Three recommendations to the authors**, in the style of Arp et al.'s "dos":
 
@@ -321,3 +281,79 @@ Of the eight claims, two hold with qualifications and six do not. Nine of the te
 5. M. Tavallaee, E. Bagheri, W. Lu, A. A. Ghorbani. A detailed analysis of the KDD CUP 99 data set. *IEEE CISDA*, 2009.
 6. J. McHugh. Testing intrusion detection systems: a critique of the 1998 and 1999 DARPA intrusion detection system evaluations. *ACM TISSEC* 3(4), 2000.
 7. F. Pedregosa et al. Scikit-learn: machine learning in Python. *JMLR* 12, 2011. A. Paszke et al. PyTorch: an imperative style, high-performance deep learning library. *NeurIPS*, 2019.
+
+## Appendix
+
+### A. Every gap between the paper and our reproduction (Task 3)
+
+| Reported (paper) | Ours | Gap | Cause | Status |
+| --- | --- | --- | --- | --- |
+| KDD99 CNN-RF accuracy 97.36 % (Table 12) | 99.85 ± 0.02 % (random split) | +2.5 | The paper's metrics imply a 45 % attack share in its test set; a random split of de-duplicated KDD99 has 24 %. The test set differs, and the protocol is not given. | Partly explained |
+| KDD99 plain RF "RFO" 89.00 % (Table 12) | 99.97 ± 0.01 % | +11.0 | No configuration of the stated forest on KDD99 that we tried gets below 99.9 %. The baseline must have been run differently or copied; its citation points to an unrelated paper. | Unexplained |
+| KDD99 CNN-RF test accuracy 84.36 %, recall 98.44 % (Table 13) | 92.62 % / 83.2 % on the official `corrected` set (E2) | – | Its implied 54 % attack share fits neither our random split (24 %) nor `corrected` (38 %). It would fit NSL-KDD's test set (57 %), but that is an unverified hypothesis. | Unexplained |
+| UNSW-NB15 CNN-RF 89.12 / 84.92 / 97.23 / 91.02 (Table 10) | Official partition: 84.55 / 78.53 / 99.03 / 87.59 | −3 to −6 | Protocol: all Table 10 rows imply a 54–56 % attack share, matching the official testing partition (55.1 %). The remaining gap is plausibly the unspecified network and our CPU training budget. | Explained (protocol); residual partly explained |
+| UNSW-NB15 CNN-RF 82.70 / 76.61 / 96.78 / 86.99 (Table 13) | Official partition: 84.55 / 78.53 / 99.03 / 87.59 | +0.6 to +2.3 | Same protocol as above. | Explained |
+| UNSW-NB15 10-class accuracy 67.03 %, F1 52.36 % (Table 11) | CNN-RF 79.76 % accuracy, 45.69 % macro-F1 | +12.7 acc | The paper's F1 is inconsistent with its own precision and recall (73.06 expected), and the averaging is not stated. | Unexplained |
+| CNN-RF only slightly slower than RF: 14.21 s vs 12.45 s (Table 12) | KDD99: training 230 s vs 13.5 s, inference 16× slower (UNSW-NB15: 10×) | – | Different hardware (their GPU, our CPU) and an undefined timing protocol. With either, the network adds cost that plain RF does not have. | Partly explained |
+
+### B. Desk audit with full evidence (Part A, frozen before the experiments)
+
+| ID | Desk audit (frozen) | Evidence in the paper |
+| --- | --- | --- |
+| P1 Sampling bias | Present *(but discussed)* | Lab captures (DARPA 1998 testbed; IXIA generator, which the paper calls "real-world traffic"); class ratios re-sampled "where necessary"; \~80 % attacks in raw KDD99. The conclusion admits KDD99 is outdated and the model "excels in controlled settings". |
+| P2 Label inaccuracy | Unclear from text | Labels taken as shipped with the datasets; no label checks, noise handling or discussion. |
+| P3 Data snooping | Partly present | Random 80/10/10 split / 5-fold CV over time-ordered captures; the official later test sets are unused; Min-Max scaling on "training and testing data"; re-sampling order and the reducer's training data are not given (Arp et al. Table 8: temporal snooping and aging datasets present, test snooping unclear). |
+| P4 Spurious correlations | Unclear from text | The 18 / 22 selected features are never named; the 49 UNSW-NB15 "features" include IPs, ports and timestamps; no explanation or importance analysis. |
+| P5 Biased parameter selection | Unclear from text | Grid search and "trial and error" without saying which data; a validation split exists but is not said to guide tuning; γ sweeps read off test ROC curves. |
+| P6 Inappropriate baseline | Present | Older, loosely defined baselines (NBFS, NBTree, C4.5, SVM) with unrelated citations; plain RF at 89 %; no non-learning baseline; Table 8 mixes KDD'99 and NSL-KDD numbers. Credit: plain RF, PCA and GA ablations are included. |
+| P7 Inappropriate measures | Partly present | Accuracy headline; no FPR, MCC, PR curve or TPR at low FPR for the proposed method; MAE / RMSE / SSE for a classifier; averaging unstated. Credit: precision, recall and F1 are reported. |
+| P8 Base rate fallacy | Present | False positives never set against a realistic prevalence; test sets keep 24–80 % attacks; "FPR < 12 %" called the desired level. |
+| P9 Lab-only evaluation | Present *(but discussed)* | Run times without data size, throughput, memory or hardware context; drift and "adapts to evolving traffic" claims untested. The conclusion says real-world scalability needs more work. |
+| P10 Inappropriate threat model | Present | No threat model; no evasion or poisoning test; robustness to noise and poisoning asserted, not evaluated. |
+
+### C. Additional figures
+
+![Bar chart of the share of UNSW-NB15 records per source TTL value for normal and attack traffic](../figures/F5_ttl_artifact.png)
+
+*Figure A1. E3: the testbed fingerprint. Normal traffic mostly has source TTL 31; attacks almost only 254 or 62.*
+
+![Bar chart of attack recall for CNN-RF and RF before and after the attacker sets the TTL fields to the most common benign value](../figures/F7_evasion.png)
+
+*Figure A2. E7: attack recall when the attacker sets `sttl` (and `ct_state_ttl`) to the most common benign value (UNSW-NB15, seeds 0–4).*
+
+![Grouped bars of accuracy, precision, recall and F1 for CNN-RF: reported by the paper, reproduced on a random split, and after pitfall corrections, for KDD99 and UNSW-NB15](../figures/F1_reported_reproduced_corrected.png)
+
+*Figure A3. The Part C three-column comparison (§5.3) as a picture: reported (blue), reproduced on the paper's protocol (orange) and pitfall-corrected (green).*
+
+### D. Full UNSW-NB15 release and the E0 training-budget check
+
+**Full UNSW-NB15 release (2.28 M flows, seeds 0–2).** These runs train on the January capture session (978,482 flows, 2.0 % attacks) and test on the February session (1,192,887 flows, 19.3 % attacks).
+
+| Test | Setting | Random split | January → February | Reading |
+| --- | --- | --- | --- | --- |
+| E2 (H2, UNSW part) | CNN-RF F1 | 96.52 ± 0.25 | 95.30 ± 0.06 | −1.2 points: below the pre-registered 2-point threshold, so refuted for this split. Both sessions come from the same testbed. |
+| E2 | CNN-RF real alarms at 1 % prevalence | – | 33.4 ± 1.2 % | FPR 2.0 %: most alarms still false |
+| E3c (H3c) | RF + IPs, ports, timestamps vs. without: F1 | 98.46 vs 97.66 (+0.80) | 91.67 ± 6.26 vs 96.02 (−4.35) | Confirmed: identifiers help only when train and test share hosts and time, and become harmful and unstable across sessions |
+
+In the full release the forest's two most important features are `ct_state_ttl` and `sttl`, together 37 % of its Gini importance. Once identifiers are allowed, `srcip` and `dstip` join them at the top.
+
+**E0 – our training budget vs. the paper's.** Retraining CNN-RF with batch 128 and up to 100 epochs, as in the paper's Table 5, improves F1 by +0.71 on UNSW-NB15 (94.91 ± 0.07) and +0.13 on KDD99 (99.82 ± 0.03), seeds 0–2, using 77 and 69 epochs on average. CNN-RF still stays below the forest on all features on the same seeds (95.61 and 99.94 F1). Our compute shortcut therefore does not change any verdict.
+
+### E. Reported vs. reproduced vs. pitfall-corrected, all metrics
+
+| Dataset | Metric | Reported | Reproduced (random split) | Pitfall-corrected |
+| --- | --- | --- | --- | --- |
+| KDD99 | Accuracy | 97.36 | 99.85 ± 0.02 | 92.62 ± 0.34 |
+| KDD99 | Precision | 98.46 | 99.86 ± 0.02 | 96.90 ± 0.11 |
+| KDD99 | Recall | 95.62 | 99.54 ± 0.07 | 83.24 ± 1.03 |
+| KDD99 | F1 | 96.27 | 99.70 ± 0.04 | 89.55 ± 0.54 |
+| KDD99 | MCC | not reported | 0.996 | 0.845 |
+| KDD99 | FPR | not reported | 0.05 | 1.63 |
+| KDD99 | Precision at 1 % attack prevalence | not reported | 95.6 | 34.0 |
+| UNSW-NB15 | Accuracy | 89.12 | 92.52 ± 0.20 | 81.86 ± 0.09 |
+| UNSW-NB15 | Precision | 84.92 | 94.39 ± 0.48 | 76.13 ± 0.14 |
+| UNSW-NB15 | Recall | 97.23 | 93.89 ± 0.58 | 97.68 ± 0.35 |
+| UNSW-NB15 | F1 | 91.02 | 94.13 ± 0.16 | 85.57 ± 0.08 |
+| UNSW-NB15 | MCC | not reported | 0.838 | 0.657 |
+| UNSW-NB15 | FPR | not reported | 9.9 | 37.5 |
+| UNSW-NB15 | Precision at 1 % attack prevalence | not reported | 8.8 | 2.6 |

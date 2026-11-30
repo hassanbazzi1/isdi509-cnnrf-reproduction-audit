@@ -15,7 +15,7 @@ Security 2022 (pitfalls P1–P10).
 | KDD99 CNN-RF accuracy / F1 | 97.36 / 96.27 | 99.85 / 99.70 | 92.62 / 89.55 (test on `corrected`) |
 | UNSW-NB15 CNN-RF accuracy / F1 | 89.12 / 91.02 | 92.52 / 94.13 | 81.86 / 85.57 (official test, no TTL fields) |
 
-- Plain Random Forest on all features (the paper's own RF settings) beats CNN-RF on both datasets and predicts 16× faster.
+- Plain Random Forest on all features (the paper's own RF settings) beats CNN-RF on both datasets and predicts 10–16× faster.
 - The paper's UNSW-NB15 numbers match the official train → test partition (implied 54–56 % attack share), not a random split.
 - Pitfalls confirmed experimentally: P1, P3 (temporal split, duplicates, leaky re-sampling), P4 (source TTL alone gives 87 %), P6, P7/P8 (3–34 % real alarms at 1 % prevalence), P9, P10 (a TTL change evades 24 % of detections). P2 partly present; P5 unclear.
 - Claims: 2 of 8 hold with qualifications, 6 do not (`audit/04_part_c_revised_claims.md`).

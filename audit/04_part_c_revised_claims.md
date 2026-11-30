@@ -39,7 +39,7 @@ The first three columns are copied unchanged from the frozen desk audit (`02_par
 | P6 | Inappropriate baseline | Present | **Present** | E4: RF on all features beats CNN-RF; stump 97.88 % > paper's 97.36 % |
 | P7 | Inappropriate performance measures | Partly present | **Present** | E5: FPR 33 % hidden behind 84.6 % accuracy (UNSW official); TPR at 0.1 % FPR = 0 % (KDD99 corrected) |
 | P8 | Base rate fallacy | Present | **Present** | E5: precision 34 % / 2.9 % at 1 % prevalence; 4.9 % / 0.3 % at 0.1 % |
-| P9 | Lab-only evaluation | Present (but discussed) | **Present** | E6: 16× slower inference than plain RF; E2: drift |
+| P9 | Lab-only evaluation | Present (but discussed) | **Present** | E6: 10–16× slower inference than plain RF; E2: drift |
 | P10 | Inappropriate threat model | Present | **Present** | E7: TTL change cuts recall 93.9 → 69.7 % |
 
 ## 3. Verdict per claim
@@ -49,11 +49,11 @@ The first three columns are copied unchanged from the frozen desk audit (`02_par
 | C1 | Holds with qualifications | Reproduced and exceeded on a random split (99.85 %); 92.6 % on separately collected data; 34 % alarm precision at 1 % prevalence. |
 | C2 | Does not hold | RF on all features beats CNN-RF on both datasets under all three readings (+0.23 and +1.46 F1); the 89 % plain-RF baseline is not reproducible (99.97 %). PCA/GA not re-run. |
 | C3 | Does not hold | Named baselines not reproducibly defined; decision tree, gradient boosting and RF all beat CNN-RF on both datasets. |
-| C4 | Does not hold | 17× longer training and 16× slower inference than the forest without the network (same machine). |
+| C4 | Does not hold | 17× (KDD99) to 100× (UNSW-NB15) longer training and 10–16× slower inference than the forest without the network (same machine). |
 | C5 | Holds with qualifications | Matched on the official partition (recall 99.0 %, F1 87.6 %) but with 33 % FPR and partly via a TTL artifact. |
 | C6 | Does not hold | Rare classes poorly detected (Backdoor 9 %, Analysis 13 % recall; macro-F1 49 %); large minority gains only with leaky re-sampling (E1). |
 | C7 | Does not hold | 42.7 ± 9.0 % recall on the 17 attack types unseen in training. |
-| C8 | Does not hold | Precision collapses at realistic prevalence; drift; TTL evasion; 16× slower inference. |
+| C8 | Does not hold | Precision collapses at realistic prevalence; drift; TTL evasion; 10–16× slower inference. |
 
 ## 4. Three recommendations (Arp et al. style "dos")
 
