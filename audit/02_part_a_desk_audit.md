@@ -39,25 +39,6 @@ Claims C1–C8 are defined in `audit/01_paper_analysis.md` §4.
 | Selective – survivorship bias | Not evident | De-duplication is a legitimate clean-up, not a filter that uses future knowledge. |
 | (extra) Re-sampling before the split | Unclear | Over- and under-sampling "where necessary"; the order relative to the split is not given. |
 
-## Partner agreement (to be completed by the pair)
+## Individual project
 
-The brief asks each partner to audit **independently** before merging. That step has to be done by the two of
-you; it cannot be filled in for you. Suggested procedure:
-
-1. Each partner fills in the column below without looking at the other's (or at the joint table above).
-2. Count identical classifications out of 10 and give a one-line reason for each disagreement.
-
-| ID | Partner A | Partner B | Same? | One-line reason for disagreement |
-|---|---|---|---|---|
-| P1 | | | | |
-| P2 | | | | |
-| P3 | | | | |
-| P4 | | | | |
-| P5 | | | | |
-| P6 | | | | |
-| P7 | | | | |
-| P8 | | | | |
-| P9 | | | | |
-| P10 | | | | |
-
-**Identical before discussion: __ / 10.**
+This project was done by one author (Hassan Bazzi), so there is no second independent audit or agreement count. The table above was completed from the paper alone, before any experiment was run.
