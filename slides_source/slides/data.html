@@ -1,0 +1,12 @@
+<section id="data" class="alt">
+<p class="eyebrow">Part B · Theme 1 · Data and splits (P1, P3)</p>
+<h2>The test sets are too close to the training data</h2>
+<div class="row" style="align-items: stretch; gap: 32px;">
+<div class="card grow stage" style="--i:0;"><p class="big bad">−7 to −8</p><p class="label">accuracy points on separately collected test data (E2)</p></div>
+<div class="card grow stage" style="--i:1;"><p class="big bad">43 %</p><p class="label">of attack types unseen in training are caught (E2, claim C7)</p></div>
+<div class="card grow stage" style="--i:2;"><p class="big bad">45 %</p><p class="label">of UNSW test rows have an exact copy in training; removing them costs up to 4.3 points (E1b)</p></div>
+<div class="card grow stage" style="--i:3;"><p class="big bad">+14.5</p><p class="label">macro-F1 points if re-sampling happens before the split (E1)</p></div>
+</div>
+<p class="lead">Label noise too (P2): 15.7 % of UNSW-NB15 records share their exact features with a record of a different attack category.</p>
+<aside>Three tests on how the data is split. Testing on data collected separately costs 7 to 8 points, and fewer than half of new attack types are caught, so claim C7 fails. Duplicates and leaky re-sampling both inflate scores. The paper never says when it re-sampled, so E1 shows how much that choice could matter.</aside>
+</section>

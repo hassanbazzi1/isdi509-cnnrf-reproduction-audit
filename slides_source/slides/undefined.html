@@ -1,11 +1,11 @@
-<section id="undefined">
-<p class="eyebrow">Reading the paper</p>
-<h2>The method is under-specified, and its numbers disagree with each other</h2>
+<section id="undefined" class="alt">
+<p class="eyebrow">Task 2 · What the paper leaves open, and what we did</p>
+<h2>An unclear method, numbers that disagree, and our set-up</h2>
 <div class="row" style="align-items: stretch;">
-<div class="card grow stage" style="--i:0;"><h3>Three readings of one network</h3><p><b>A</b> CNN embedding of 18 / 22 units → RF<br><b>B</b> CNN-ranked subset of the original features → RF<br><b>C</b> the literal 13-neuron sigmoid MLP of Eqs. 1–8 → RF</p></div>
-<div class="card grow stage" style="--i:1;"><h3>Numbers that cannot share a test set</h3><p>Figs. 5–8 imply attack shares of 10 %, 33 %, 56 % and 57 % for four methods on the “same” KDD99 test set.<br>Table 12 vs Figs. 5–8: recall 95.62 vs 92.12 %. Table 13: test accuracy 84.36 %.</p></div>
-<div class="card grow stage" style="--i:2;"><h3>Content from another method</h3><p>Figs. 10–11 discuss one-class SVMs and a kernel γ. The complexity section cites a “reservoir” and a “spike-to-stream block”. Table 8’s “Proposed” row duplicates NBFs.</p></div>
+<div class="card grow stage" style="--i:0;"><h3>The method is unclear</h3><p>The text never says how the network becomes 18 or 22 features. We ran all three plausible readings: <b>A</b> learned features, <b>B</b> a selected subset, <b>C</b> the paper’s 13-neuron equations.</p></div>
+<div class="card grow stage" style="--i:1;"><h3>The numbers disagree</h3><p>Rows of one figure imply test sets with 10 % to 57 % attacks. Seven F1 values do not match their own precision and recall.</p></div>
+<div class="card grow stage" style="--i:2;"><h3>Our set-up</h3><p>Same datasets and Random Forest settings, 5 seeds, every open choice logged. No GPU, so a lighter training budget; check E0 shows it changes nothing.</p></div>
 </div>
-<p class="source">Implied attack share p = (1 − acc) / [(1 − R) + R(1 − P)/P], assuming binary metrics on one test set (src/paper_consistency.py).</p>
-<aside>Before reproducing anything we read the paper closely. Three things matter. First, the feature reducer is not defined, so we run three readings. Second, the reported numbers are internally inconsistent: from accuracy, precision and recall you can back out the attack share of the test set, and the rows of one figure imply wildly different shares. Third, parts of the evaluation describe a different method. This is Task 3 material: it tells us exact reproduction of every number is impossible.</aside>
+<p class="source">Data: KDD99 (1,074,992 unique records + the official later test set) and UNSW-NB15 (official partition + full 2.28 M-flow release).</p>
+<aside>Before reproducing anything we read the paper closely. The network is under-specified, so we ran three readings. The reported numbers contradict each other, so exact reproduction of every number is impossible. Our deviations are hardware-driven and checked by E0.</aside>
 </section>

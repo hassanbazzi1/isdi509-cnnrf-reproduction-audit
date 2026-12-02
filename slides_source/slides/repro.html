@@ -1,0 +1,17 @@
+<section id="repro">
+<p class="eyebrow">Task 2–3 · Reproduction results (binary, mean of 5 seeds)</p>
+<h2>We beat the paper; plain RF beats us</h2>
+<table class="data tight">
+<tr><th style="width: 40%;">Model</th><th style="width: 15%;">KDD99 acc.</th><th style="width: 15%;">KDD99 F1</th><th style="width: 15%;">UNSW acc.</th><th style="width: 15%;">UNSW F1</th></tr>
+<tr><td>Paper: CNN-RF</td><td>97.36</td><td>96.27</td><td>89.12</td><td>91.02</td></tr>
+<tr><td>Ours: CNN-RF, random split</td><td>99.85</td><td>99.70</td><td>92.52</td><td>94.13</td></tr>
+<tr><td>Ours: CNN-RF, official UNSW split</td><td>–</td><td>–</td><td>84.55</td><td>87.59</td></tr>
+<tr><td>Ours: plain Random Forest</td><td>99.97</td><td>99.93</td><td>94.34</td><td>95.59</td></tr>
+<tr><td>Ours: one-threshold rule</td><td>97.88</td><td>95.50</td><td>87.09</td><td>90.81</td></tr>
+</table>
+<div class="row">
+<div class="card grow" style="padding: 28px 36px;"><h3>The network adds nothing</h3><p>Plain RF with the paper’s own settings beats every reading of CNN-RF. Even one threshold on one feature beats the paper’s KDD99 headline.</p></div>
+<div class="card grow" style="padding: 28px 36px;"><h3>Which split the paper used</h3><p>Its UNSW numbers imply a test set with 54–56 % attacks: the official split (55.1 %), not a random one (64 %).</p></div>
+</div>
+<aside>On the paper’s protocol our reproduction overshoots its numbers. The paper’s plain-RF baseline of 89 % is impossible to reproduce: the same forest gets 99.97 %. The UNSW numbers in the paper behave like the official test split, which is our main Task 3 finding.</aside>
+</section>

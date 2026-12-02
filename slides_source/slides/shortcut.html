@@ -1,0 +1,13 @@
+<section id="shortcut">
+<p class="eyebrow">Part B · Theme 2 · Shortcuts and attacks (P4, P10)</p>
+<h2>One packet field nearly solves UNSW-NB15, and an attacker controls it</h2>
+<div class="row" style="align-items: flex-start; gap: 40px;">
+<img src="/_blob/0a94d9b6745fb7c7996e1261f706b8ba" alt="Bar chart: share of UNSW-NB15 records per source TTL value. Normal traffic mostly at TTL 31; attacks almost entirely at 254 and 62." style="width: 820px; height: 480px; object-fit: contain;">
+<div class="col grow" style="gap: 16px;">
+<div class="card" style="padding: 20px 28px; gap: 6px;"><p class="big bad" style="font-size: 52px;">87.2 %</p><p class="label" style="font-size: 24px;">accuracy from the source TTL field alone (E3a)</p></div>
+<div class="card" style="padding: 20px 28px; gap: 6px;"><p class="big" style="font-size: 52px;">−0.3</p><p class="label" style="font-size: 24px;">F1 points if TTL fields are removed: other fields carry the same signal (E3b)</p></div>
+<div class="card" style="padding: 20px 28px; gap: 6px;"><p class="big bad" style="font-size: 52px;">93.9 → 69.7 %</p><p class="label" style="font-size: 24px;">attacks caught after the attacker changes the TTL (E7)</p></div>
+</div>
+</div>
+<aside>The testbed gave attack traffic distinctive TTL values, so the label can be read off one header field. Removing those columns barely hurts, because other columns carry the same information. An attacker who sets the TTL of their own packets evades a quarter of detections. Adding IP addresses helps on a random split but hurts across capture sessions (E3c).</aside>
+</section>

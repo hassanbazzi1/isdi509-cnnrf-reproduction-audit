@@ -1,17 +1,17 @@
 <section id="paper">
-<p class="eyebrow">The paper</p>
-<h2>A neural network shrinks the features, a Random Forest decides</h2>
-<div class="row" style="align-items: stretch; gap: 0px;">
-<div class="card grow stage" style="--i:0;"><h3>Connection record</h3><p>KDD99: 41 fields<br>UNSW-NB15: 49 fields</p></div>
-<x-shape kind="arrow-right" style="background: var(--rule); width: 72px; height: 40px; align-self: center;"></x-shape>
-<div class="card grow stage" style="--i:1;"><h3>One-hot + Min-Max</h3><p>“where necessary”: re-sampling</p></div>
-<x-shape kind="arrow-right" style="background: var(--rule); width: 72px; height: 40px; align-self: center;"></x-shape>
-<div class="card grow stage" style="--i:2; border-color: var(--accent-fill);"><h3>“CNN” reducer</h3><p>41 → 18 / 49 → 22 features<br>Adam, batch 128, 100 epochs</p></div>
-<x-shape kind="arrow-right" style="background: var(--rule); width: 72px; height: 40px; align-self: center;"></x-shape>
-<div class="card grow stage" style="--i:3;"><h3>Random Forest</h3><p>50 trees, depth 20, 1,500 leaves</p></div>
-<x-shape kind="arrow-right" style="background: var(--rule); width: 72px; height: 40px; align-self: center;"></x-shape>
-<div class="card grow stage" style="--i:4;"><h3>Attack / normal</h3><p>“97 % accuracy, &gt; 98 % precision”</p></div>
-</div>
-<p class="lead">The argument: removing irrelevant features makes the forest both more accurate and faster.</p>
-<aside>Walk through the pipeline left to right. Stress the orange box: the paper calls it both a conventional and a convolutional neural network, gives equations for a 13-neuron MLP, and never says how its output becomes 18 or 22 features. That gap drives our three readings.</aside>
+<p class="eyebrow">Task 1 · The paper and its claims</p>
+<h2>The method and its eight claims</h2>
+<p class="lead">Record → one-hot + Min-Max → network (41 → 18 / 49 → 22 features) → Random Forest (50 trees) → attack or normal</p>
+<table class="data tight">
+<tr><th style="width: 8%;">ID</th><th style="width: 70%;">Claim</th><th style="width: 22%;">Source</th></tr>
+<tr><td>C1</td><td>97.36 % accuracy, 98.46 % precision on KDD99</td><td>Abstract, Table 12</td></tr>
+<tr><td>C2</td><td>The network’s feature reduction improves the Random Forest</td><td>Table 12</td></tr>
+<tr><td>C3</td><td>Beats older baselines; best on UNSW-NB15 (89.12 %)</td><td>Figs. 5–8, Table 10</td></tr>
+<tr><td>C4</td><td>Computationally efficient</td><td>Tables 6, 12, 14</td></tr>
+<tr><td>C5</td><td>Carries over to UNSW-NB15 (86.99 % F1)</td><td>Table 13</td></tr>
+<tr><td>C6</td><td>Handles class imbalance, fewer false alarms</td><td>§3</td></tr>
+<tr><td>C7</td><td>Detects new, unseen attacks</td><td>§4, Fig. 10</td></tr>
+<tr><td>C8</td><td>Ready for real deployment</td><td>Conclusion</td></tr>
+</table>
+<aside>The idea: dropping irrelevant features should make the forest more accurate and faster. We numbered the eight claims so every pitfall can point at the claims it affects. C1 to C3 are about accuracy, C4 about cost, C5 about a second dataset, C6 to C8 about real-world use.</aside>
 </section>

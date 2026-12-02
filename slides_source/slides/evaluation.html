@@ -1,0 +1,13 @@
+<section id="evaluation" class="alt">
+<p class="eyebrow">Part B · Theme 3 · Evaluation and cost (P6–P9)</p>
+<h2>Slower than plain RF, and most alarms would be false</h2>
+<div class="row" style="align-items: flex-start; gap: 40px;">
+<img src="/_blob/91f85d1588b07c345a8dd0027c761959" alt="Line chart: expected precision of CNN-RF alarms against attack prevalence on a log scale. Precision falls steeply below 10 % prevalence." style="width: 880px; height: 500px; object-fit: contain;">
+<div class="col grow" style="gap: 16px;">
+<div class="card" style="padding: 20px 28px; gap: 6px;"><p class="big bad" style="font-size: 52px;">34 % · 2.9 %</p><p class="label" style="font-size: 24px;">real alarms at a 1 % attack rate (KDD99 · UNSW-NB15, E5)</p></div>
+<div class="card" style="padding: 20px 28px; gap: 6px;"><p class="big bad" style="font-size: 52px;">10–16×</p><p class="label" style="font-size: 24px;">slower predictions than plain RF on the same CPU (E6)</p></div>
+<div class="card" style="padding: 20px 28px; gap: 6px;"><p class="big" style="font-size: 52px;">+0.2 · +1.5</p><p class="label" style="font-size: 24px;">F1 points by which plain RF beats CNN-RF (E4)</p></div>
+</div>
+</div>
+<aside>The paper reports 98 % precision on test sets where a quarter to two thirds of traffic is attacks, and gives no false-positive rate. At a realistic 1 % attack rate, most alarms are false. The network also makes the detector slower without making it more accurate, which contradicts claims C2 and C4.</aside>
+</section>
